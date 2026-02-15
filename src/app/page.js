@@ -37,7 +37,7 @@ export default function Home() {
       const data = await res.json();
       setWordCount(data.wordCount);
     } catch (err) {
-      setError(err.messsage);
+      setError(err.message || "Something went wrong!");
     } finally {
       setLoading(false);
     }
@@ -54,7 +54,7 @@ export default function Home() {
           type="text"
           value={nickname}
           onChange={(e) => setNickname(e.target.value)}
-          placegikder="Your nickname"
+          placeholder="Your nickname"
         ></input>
 
         <label htmlFor="text">Text</label>
